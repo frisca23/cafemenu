@@ -1,0 +1,1007 @@
+<script>
+// --- 1. DEKLARASI DATA MENU (Mock Database) ---
+const menu = [
+    // Kategori: Coffee - Vietnam Drip
+    {
+        id: 1,
+        nama: 'Vietnam Drip',
+        kategori: 'Coffee',
+        deskripsi: 'Kopi Vietnam Drip dengan cita rasa khas.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'vietnam_drip.jpg'
+    },
+    {
+        id: 1.1,
+        nama: 'Tubruk',
+        kategori: 'Coffee',
+        deskripsi: 'Kopi tubruk tradisional.',
+        harga: 8000,
+        tag: 'original',
+        gambar: 'tubruk.jpg'
+    },
+    {
+        id: 1.2,
+        nama: 'Tubruk + Susu',
+        kategori: 'Coffee',
+        deskripsi: 'Kopi tubruk dengan tambahan susu.',
+        harga: 10000,
+        tag: 'original',
+        gambar: 'tubruk_susu.jpg'
+    },
+    {
+        id: 1.3,
+        nama: 'V60',
+        kategori: 'Coffee',
+        deskripsi: 'Kopi V60 dengan metode manual brewing.',
+        harga: 15000,
+        tag: 'original',
+        gambar: 'v60.jpg'
+    },
+    // Kategori: Espresso Milk Based
+    {
+        id: 2,
+        nama: 'Gentong Kopsus',
+        kategori: 'Espresso Milk Based',
+        deskripsi: 'Espresso dengan susu dalam porsi besar.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'gentong_kopsus.jpg'
+    },
+    {
+        id: 2.1,
+        nama: 'Caramello',
+        kategori: 'Espresso Milk Based',
+        deskripsi: 'Espresso dengan sirup karamel dan susu.',
+        harga: 14000,
+        tag: 'favorit',
+        gambar: 'caramello.jpg'
+    },
+    {
+        id: 2.2,
+        nama: 'Hazelnut',
+        kategori: 'Espresso Milk Based',
+        deskripsi: 'Espresso dengan rasa hazelnut.',
+        harga: 14000,
+        tag: 'populer',
+        gambar: 'hazelnut.jpg'
+    },
+    {
+        id: 2.3,
+        nama: 'Vanilla',
+        kategori: 'Espresso Milk Based',
+        deskripsi: 'Espresso dengan sirup vanilla.',
+        harga: 14000,
+        tag: 'original',
+        gambar: 'vanilla_espresso.jpg'
+    },
+    {
+        id: 2.4,
+        nama: 'Gula Aren',
+        kategori: 'Espresso Milk Based',
+        deskripsi: 'Espresso dengan gula aren khas nusantara.',
+        harga: 14000,
+        tag: 'original',
+        gambar: 'gula_aren.jpg'
+    },
+    {
+        id: 2.5,
+        nama: 'Mojito',
+        kategori: 'Espresso Milk Based',
+        deskripsi: 'Espresso dengan flavor mojito segar.',
+        harga: 14000,
+        tag: 'populer',
+        gambar: 'mojito_espresso.jpg'
+    },
+    {
+        id: 2.6,
+        nama: 'Pandan',
+        kategori: 'Espresso Milk Based',
+        deskripsi: 'Espresso dengan rasa pandan harum.',
+        harga: 14000,
+        tag: 'original',
+        gambar: 'pandan_espresso.jpg'
+    },
+    {
+        id: 2.7,
+        nama: 'Strawberry',
+        kategori: 'Espresso Milk Based',
+        deskripsi: 'Espresso dengan rasa strawberry manis.',
+        harga: 14000,
+        tag: 'favorit',
+        gambar: 'strawberry_espresso.jpg'
+    },
+    {
+        id: 2.8,
+        nama: 'Buttercotch',
+        kategori: 'Espresso Milk Based',
+        deskripsi: 'Espresso dengan rasa buttercotch creamy.',
+        harga: 15000,
+        tag: 'favorit',
+        gambar: 'buttercotch.jpg'
+    },
+    // Kategori: Mocktail
+    {
+        id: 3,
+        nama: 'Mocktail Sweet Lemon',
+        kategori: 'Mocktail',
+        deskripsi: 'Minuman segar rasa lemon manis.',
+        harga: 14000,
+        tag: 'original',
+        gambar: 'mocktail_lemon.jpg'
+    },
+    {
+        id: 3.1,
+        nama: 'Mocktail Sweet Lychee',
+        kategori: 'Mocktail',
+        deskripsi: 'Minuman segar rasa lychee manis.',
+        harga: 14000,
+        tag: 'original',
+        gambar: 'mocktail_lychee.jpg'
+    },
+    {
+        id: 3.2,
+        nama: 'Mocktail Caramel',
+        kategori: 'Mocktail',
+        deskripsi: 'Minuman segar dengan rasa karamel.',
+        harga: 14000,
+        tag: 'favorit',
+        gambar: 'mocktail_caramel.jpg'
+    },
+    {
+        id: 3.3,
+        nama: 'Mocktail Sunset',
+        kategori: 'Mocktail',
+        deskripsi: 'Minuman segar dengan warna dan rasa matahari terbenam.',
+        harga: 14000,
+        tag: 'populer',
+        gambar: 'mocktail_sunset.jpg'
+    },
+    // Kategori: Milk Based
+    {
+        id: 5,
+        nama: 'Chocolate',
+        kategori: 'Milk Based',
+        deskripsi: 'Cokelat susu dingin atau panas.',
+        harga: 12000,
+        tag: 'favorit',
+        gambar: 'chocolate.jpg'
+    },
+    {
+        id: 5.1,
+        nama: 'Tiramisu',
+        kategori: 'Milk Based',
+        deskripsi: 'Minuman rasa tiramisu dingin atau panas.',
+        harga: 12000,
+        tag: 'favorit',
+        gambar: 'tiramisu.jpg'
+    },
+    {
+        id: 5.2,
+        nama: 'Vanilla',
+        kategori: 'Milk Based',
+        deskripsi: 'Minuman vanilla dingin atau panas.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'vanilla.jpg'
+    },
+    {
+        id: 5.3,
+        nama: 'Oreo',
+        kategori: 'Milk Based',
+        deskripsi: 'Minuman rasa oreo dingin atau panas.',
+        harga: 12000,
+        tag: 'populer',
+        gambar: 'oreo.jpg'
+    },
+    {
+        id: 5.4,
+        nama: 'Lychee',
+        kategori: 'Milk Based',
+        deskripsi: 'Minuman rasa lychee dingin atau panas.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'lychee.jpg'
+    },
+    {
+        id: 5.5,
+        nama: 'Avocado',
+        kategori: 'Milk Based',
+        deskripsi: 'Minuman avocado segar dingin atau panas.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'avocado.jpg'
+    },
+    {
+        id: 5.6,
+        nama: 'Mango',
+        kategori: 'Milk Based',
+        deskripsi: 'Minuman rasa mangga dingin atau panas.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'mango.jpg'
+    },
+    {
+        id: 5.7,
+        nama: 'Bubble Gum',
+        kategori: 'Milk Based',
+        deskripsi: 'Minuman rasa bubble gum dingin atau panas.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'bubble_gum.jpg'
+    },
+    {
+        id: 5.8,
+        nama: 'Choco Banana',
+        kategori: 'Milk Based',
+        deskripsi: 'Minuman rasa cokelat pisang dingin atau panas.',
+        harga: 14000,
+        tag: 'favorit',
+        gambar: 'choco_banana.jpg'
+    },
+    {
+        id: 5.9,
+        nama: 'Cookies & Cream',
+        kategori: 'Milk Based',
+        deskripsi: 'Minuman cookies dan krim dingin atau panas.',
+        harga: 14000,
+        tag: 'favorit',
+        gambar: 'cookies_cream.jpg'
+    },
+    {
+        id: 5.10,
+        nama: 'Green Tea',
+        kategori: 'Milk Based',
+        deskripsi: 'Teh hijau dengan susu dingin atau panas.',
+        harga: 14000,
+        tag: 'original',
+        gambar: 'green_tea.jpg'
+    },
+    {
+        id: 5.11,
+        nama: 'Matcha',
+        kategori: 'Milk Based',
+        deskripsi: 'Matcha dengan susu dingin atau panas.',
+        harga: 14000,
+        tag: 'populer',
+        gambar: 'matcha.jpg'
+    },
+    {
+        id: 5.12,
+        nama: 'Red Velvet',
+        kategori: 'Milk Based',
+        deskripsi: 'Minuman red velvet dingin atau panas.',
+        harga: 14000,
+        tag: 'favorit',
+        gambar: 'red_velvet.jpg'
+    },
+    // Kategori: Chocolate
+    {
+        id: 6,
+        nama: 'Coklat Klasik',
+        kategori: 'Chocolate',
+        deskripsi: 'Cokelat klasik dengan susu premium.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'coklat_klasik.jpg'
+    },
+    // Kategori: Fresh Soda
+    {
+        id: 7,
+        nama: 'Lychee Squash',
+        kategori: 'Fresh Soda',
+        deskripsi: 'Minuman soda rasa lychee segar.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'lychee_squash.jpg'
+    },
+    {
+        id: 7.1,
+        nama: 'Strawberry Squash',
+        kategori: 'Fresh Soda',
+        deskripsi: 'Minuman soda rasa strawberry manis.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'strawberry_squash.jpg'
+    },
+    {
+        id: 7.2,
+        nama: 'Lemon Squash',
+        kategori: 'Fresh Soda',
+        deskripsi: 'Minuman soda rasa lemon segar.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'lemon_squash.jpg'
+    },
+    {
+        id: 7.3,
+        nama: 'Pineapple Squash',
+        kategori: 'Fresh Soda',
+        deskripsi: 'Minuman soda rasa nanas segar.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'pineapple_squash.jpg'
+    },
+    {
+        id: 7.4,
+        nama: 'Mojito Squash',
+        kategori: 'Fresh Soda',
+        deskripsi: 'Minuman soda rasa mojito segar.',
+        harga: 12000,
+        tag: 'populer',
+        gambar: 'mojito_squash.jpg'
+    },
+    {
+        id: 7.5,
+        nama: 'Sunrise Squash',
+        kategori: 'Fresh Soda',
+        deskripsi: 'Minuman soda rasa sunrise cerah.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'sunrise_squash.jpg'
+    },
+    {
+        id: 7.6,
+        nama: 'Soda Gembira',
+        kategori: 'Fresh Soda',
+        deskripsi: 'Minuman soda perpaduan rasa yang menyenangkan.',
+        harga: 14000,
+        tag: 'favorit',
+        gambar: 'soda_gembira.jpg'
+    },
+    // Kategori: Tea Based
+    {
+        id: 7.7,
+        nama: 'Lychee Tea',
+        kategori: 'Tea Based',
+        deskripsi: 'Teh dengan rasa lychee segar.',
+        harga: 8000,
+        tag: 'original',
+        gambar: 'lychee_tea.jpg'
+    },
+    {
+        id: 7.8,
+        nama: 'Lemon Tea',
+        kategori: 'Tea Based',
+        deskripsi: 'Teh dengan rasa lemon asam segar.',
+        harga: 8000,
+        tag: 'original',
+        gambar: 'lemon_tea.jpg'
+    },
+    {
+        id: 7.9,
+        nama: 'Strawberry Tea',
+        kategori: 'Tea Based',
+        deskripsi: 'Teh dengan rasa strawberry manis.',
+        harga: 8000,
+        tag: 'original',
+        gambar: 'strawberry_tea.jpg'
+    },
+    {
+        id: 7.10,
+        nama: 'Peach Tea',
+        kategori: 'Tea Based',
+        deskripsi: 'Teh dengan rasa peach yang lezat.',
+        harga: 10000,
+        tag: 'original',
+        gambar: 'peach_tea.jpg'
+    },
+    {
+        id: 7.11,
+        nama: 'Mint Tea',
+        kategori: 'Tea Based',
+        deskripsi: 'Teh dengan rasa mint yang menyegarkan.',
+        harga: 10000,
+        tag: 'original',
+        gambar: 'mint_tea.jpg'
+    },
+    {
+        id: 7.12,
+        nama: 'Teh Jahe',
+        kategori: 'Tea Based',
+        deskripsi: 'Teh hangat dengan jahe hangat yang kaya.',
+        harga: 10000,
+        tag: 'original',
+        gambar: 'teh_jahe.jpg'
+    },
+    // Kategori: Snack
+    {
+        id: 8,
+        nama: 'Mendoan',
+        kategori: 'Snack',
+        deskripsi: 'Gorengan tahu dengan kulit tipis renyah.',
+        harga: 8000,
+        tag: 'original',
+        gambar: 'mendoan.jpg'
+    },
+    {
+        id: 8.1,
+        nama: 'Cireng',
+        kategori: 'Snack',
+        deskripsi: 'Ciput goreng tepung tapioka gurih.',
+        harga: 8000,
+        tag: 'original',
+        gambar: 'cireng.jpg'
+    },
+    {
+        id: 8.2,
+        nama: 'Popcorn',
+        kategori: 'Snack',
+        deskripsi: 'Jagung popcorn gurih dan renyah.',
+        harga: 8000,
+        tag: 'original',
+        gambar: 'popcorn.jpg'
+    },
+    {
+        id: 8.3,
+        nama: 'French Fries',
+        kategori: 'Snack',
+        deskripsi: 'Kentang goreng renyah dan gurih.',
+        harga: 10000,
+        tag: 'original',
+        gambar: 'fries.jpg'
+    },
+    {
+        id: 8.4,
+        nama: 'Jamur Krispi',
+        kategori: 'Snack',
+        deskripsi: 'Jamur goreng dengan tepung renyah.',
+        harga: 10000,
+        tag: 'original',
+        gambar: 'jamur.jpg'
+    },
+    {
+        id: 8.5,
+        nama: 'Nugget',
+        kategori: 'Snack',
+        deskripsi: 'Nugget ayam goreng empuk.',
+        harga: 10000,
+        tag: 'populer',
+        gambar: 'nugget.jpg'
+    },
+    {
+        id: 8.6,
+        nama: 'Siomay',
+        kategori: 'Snack',
+        deskripsi: 'Siomay goreng dengan saus kacang.',
+        harga: 10000,
+        tag: 'original',
+        gambar: 'siomay.jpg'
+    },
+    {
+        id: 8.7,
+        nama: 'Sempol',
+        kategori: 'Snack',
+        deskripsi: 'Sosis dalam kulit tepioca goreng.',
+        harga: 10000,
+        tag: 'original',
+        gambar: 'sempol.jpg'
+    },
+    {
+        id: 8.8,
+        nama: 'Tahu Walik',
+        kategori: 'Snack',
+        deskripsi: 'Tahu goreng berisi daging dan udang.',
+        harga: 10000,
+        tag: 'original',
+        gambar: 'tahu_walik.jpg'
+    },
+    {
+        id: 8.9,
+        nama: 'Chikuwa Bakar',
+        kategori: 'Snack',
+        deskripsi: 'Chikuwa panggang dengan wijen.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'chikuwa.jpg'
+    },
+    {
+        id: 8.10,
+        nama: 'Crabstick Crispy',
+        kategori: 'Snack',
+        deskripsi: 'Crabstick goreng dengan saus padang.',
+        harga: 12000,
+        tag: 'original',
+        gambar: 'crabstick.jpg'
+    },
+    {
+        id: 8.11,
+        nama: 'Onion Ring',
+        kategori: 'Snack',
+        deskripsi: 'Bawang bombay goreng renyah.',
+        harga: 13000,
+        tag: 'original',
+        gambar: 'onion_ring.jpg'
+    },
+    {
+        id: 8.12,
+        nama: 'Pisang Goreng Original',
+        kategori: 'Snack',
+        deskripsi: 'Pisang goreng dengan tepung crispy.',
+        harga: 13000,
+        tag: 'populer',
+        gambar: 'pisang_original.jpg'
+    },
+    {
+        id: 8.13,
+        nama: 'Pisang Goreng Coklat Keju',
+        kategori: 'Snack',
+        deskripsi: 'Pisang goreng dengan coklat dan keju.',
+        harga: 17000,
+        tag: 'favorit',
+        gambar: 'pisang_coklat.jpg'
+    },
+    {
+        id: 8.14,
+        nama: 'Mix Platter',
+        kategori: 'Snack',
+        deskripsi: 'Paket campur berbagai gorengan pilihan.',
+        harga: 20000,
+        tag: 'favorit',
+        gambar: 'mix_platter.jpg'
+    },
+    // Kategori: Rice (Makanan Berat)
+    {
+        id: 9,
+        nama: 'Nasi Goreng Ayam',
+        kategori: 'Rice',
+        deskripsi: 'Nasi goreng dengan ayam dan telur.',
+        harga: 15000,
+        tag: 'populer',
+        gambar: 'nasgor_ayam.jpg'
+    },
+    {
+        id: 9.1,
+        nama: 'Nasi Goreng Spesial',
+        kategori: 'Rice',
+        deskripsi: 'Nasi goreng dengan berbagai protein pilihan.',
+        harga: 18000,
+        tag: 'favorit',
+        gambar: 'nasgor_spesial.jpg'
+    },
+    {
+        id: 9.2,
+        nama: 'Nasi Goreng Seafood',
+        kategori: 'Rice',
+        deskripsi: 'Nasi goreng dengan udang dan cumi-cumi segar.',
+        harga: 20000,
+        tag: 'favorit',
+        gambar: 'nasgor_seafood.jpg'
+    },
+    {
+        id: 9.3,
+        nama: 'Chicken Bistik',
+        kategori: 'Rice',
+        deskripsi: 'Daging ayam dengan saus bistik kaya rasa.',
+        harga: 17000,
+        tag: 'populer',
+        gambar: 'chicken_bistik.jpg'
+    },
+    {
+        id: 9.4,
+        nama: 'Chicken Black Pepper',
+        kategori: 'Rice',
+        deskripsi: 'Ayam dengan bumbu lada hitam gurih.',
+        harga: 17000,
+        tag: 'original',
+        gambar: 'chicken_blackpepper.jpg'
+    },
+    {
+        id: 9.5,
+        nama: 'Chicken Teriyaki',
+        kategori: 'Rice',
+        deskripsi: 'Ayam dengan saus teriyaki manis dan gurih.',
+        harga: 17000,
+        tag: 'favorit',
+        gambar: 'chicken_teriyaki.jpg'
+    },
+    {
+        id: 9.6,
+        nama: 'Chicken Katsu',
+        kategori: 'Rice',
+        deskripsi: 'Ayam goreng dengan tepung panko crispy.',
+        harga: 17000,
+        tag: 'populer',
+        gambar: 'chicken_katsu.jpg'
+    },
+    {
+        id: 9.7,
+        nama: 'Ayam Saos Mentega',
+        kategori: 'Rice',
+        deskripsi: 'Ayam dengan saus mentega yang lezat.',
+        harga: 17000,
+        tag: 'original',
+        gambar: 'ayam_mentega.jpg'
+    },
+    {
+        id: 9.8,
+        nama: 'Beef Teriyaki',
+        kategori: 'Rice',
+        deskripsi: 'Daging sapi dengan saus teriyaki istimewa.',
+        harga: 19000,
+        tag: 'favorit',
+        gambar: 'beef_teriyaki.jpg'
+    },
+    // Kategori: Noodle
+    {
+        id: 10,
+        nama: 'Spaghetti Bolognese/Carbonara',
+        kategori: 'Noodle',
+        deskripsi: 'Pasta dengan saus bolognese atau carbonara.',
+        harga: 19000,
+        tag: 'favorit',
+        gambar: 'spaghetti.jpg'
+    },
+    {
+        id: 10.1,
+        nama: 'Fettuccine Bolognese/Carbonara',
+        kategori: 'Noodle',
+        deskripsi: 'Pasta fettuccine dengan saus pilihan.',
+        harga: 19000,
+        tag: 'favorit',
+        gambar: 'fettuccine.jpg'
+    },
+    {
+        id: 10.2,
+        nama: 'Mie Oriental',
+        kategori: 'Noodle',
+        deskripsi: 'Mie dengan bumbu oriental yang kaya.',
+        harga: 18000,
+        tag: 'original',
+        gambar: 'mie_oriental.jpg'
+    },
+    {
+        id: 10.3,
+        nama: 'Kwetiau Spesial',
+        kategori: 'Noodle',
+        deskripsi: 'Kwetiau kuah goreng dengan cita rasa istimewa.',
+        harga: 17000,
+        tag: 'populer',
+        gambar: 'kwetiau_spesial.jpg'
+    },
+    {
+        id: 10.4,
+        nama: 'Indomie(Goreng/Kuah)',
+        kategori: 'Noodle',
+        deskripsi: 'Mie instant kuah goreng dengan topping.',
+        harga: 10000,
+        tag: 'original',
+        gambar: 'indomie.jpg'
+    },
+    // Kategori: Seblak
+    {
+        id: 11,
+        nama: 'Seblak Original',
+        kategori: 'Seblak',
+        deskripsi: 'Seblak dengan bumbu khas asli.',
+        harga: 14000,
+        tag: 'original',
+        gambar: 'seblak_original.jpg'
+    },
+    {
+        id: 11.1,
+        nama: 'Seblak Seafood',
+        kategori: 'Seblak',
+        deskripsi: 'Seblak dengan udang dan cumi-cumi segar.',
+        harga: 17000,
+        tag: 'favorit',
+        gambar: 'seblak_seafood.jpg'
+    },
+];
+
+
+// --- 2. LOGIC FILTER ---
+let filterKategori = new URLSearchParams(window.location.search).get('kategori') || 'Semua';
+
+// Kumpulkan semua kategori unik
+const semuaKategori = [...new Set(menu.map(item => item.kategori))].sort();
+</script>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Cafe - Gac's</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #c8d69b 0%, #ffe8a8 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(180deg, rgba(57, 113, 184, 0.95) 0%, rgba(57, 113, 184, 0.85) 100%);
+            padding: 50px 20px;
+            border-radius: 30px;
+            box-shadow: 0 12px 40px rgba(57, 113, 184, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 4em;
+            color: #fef5e7;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: #f6e5b8;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .filter-nav {
+            margin-bottom: 40px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-nav a {
+            padding: 14px 28px;
+            text-decoration: none;
+            color: #3971b8;
+            border: 2.5px solid #3971b8;
+            border-radius: 35px;
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.9);
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            font-size: 1.05em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-nav a:hover {
+            background-color: #fef5e7;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(57, 113, 184, 0.2);
+        }
+
+        .filter-nav a.active {
+            background: linear-gradient(135deg, #3971b8 0%, #2d5a8c 100%);
+            color: #fef5e7;
+            border-color: #3971b8;
+            box-shadow: 0 12px 30px rgba(57, 113, 184, 0.4);
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 2.8em;
+            color: #3971b8;
+            margin-bottom: 40px;
+            text-align: center;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 12px 45px rgba(57, 113, 184, 0.15);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 3px solid transparent;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(57, 113, 184, 0.25);
+            border-color: #3971b8;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-body {
+            padding: 28px;
+            background: linear-gradient(180deg, #ffffff 0%, #f9f7f0 100%);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body h3 {
+            margin: 0 0 14px 0;
+            font-size: 1.5em;
+            color: #3971b8;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-body p {
+            font-size: 0.98em;
+            color: #6b7280;
+            margin-bottom: 18px;
+            line-height: 1.6;
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 28px 28px 28px;
+            background: linear-gradient(180deg, #f9f7f0 0%, #f0ede4 100%);
+            margin-top: auto;
+        }
+
+        .price {
+            font-weight: 800;
+            color: #3971b8;
+            font-size: 1.4em;
+            text-transform: uppercase;
+        }
+
+        .tag {
+            font-size: 0.88em;
+            background: linear-gradient(135deg, #c8d69b 0%, #ffe8a8 100%);
+            color: #3971b8;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(200, 214, 155, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 25px;
+            }
+
+            .header h1 {
+                font-size: 2.8em;
+            }
+
+            h2 {
+                font-size: 2.2em;
+            }
+
+            .filter-nav {
+                gap: 10px;
+            }
+
+            .filter-nav a {
+                padding: 12px 22px;
+                font-size: 0.95em;
+            }
+
+            .card-body h3 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Gentong Susu & Kopi - Menu Cafe</h1>
+        <p>Opening Hours 16.00 - 23.00</p>
+    </div>
+
+    <div class="filter-nav" id="filterNav"></div>
+
+    <h2 id="pageTitle">Semua Menu</h2>
+
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <script>
+    // --- 3. RENDER FILTER BUTTONS ---
+    function renderFilterNav() {
+        const filterNav = document.getElementById('filterNav');
+        filterNav.innerHTML = '';
+        
+        // Tombol "Semua"
+        let semuaBtn = document.createElement('a');
+        semuaBtn.href = '?kategori=Semua';
+        semuaBtn.textContent = 'Semua';
+        semuaBtn.className = filterKategori === 'Semua' ? 'active' : '';
+        semuaBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            filterKategori = 'Semua';
+            updatePage();
+        });
+        filterNav.appendChild(semuaBtn);
+        
+        // Tombol untuk setiap kategori
+        semuaKategori.forEach(kategori => {
+            let btn = document.createElement('a');
+            btn.href = '?kategori=' + encodeURIComponent(kategori);
+            btn.textContent = kategori;
+            btn.className = filterKategori === kategori ? 'active' : '';
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                filterKategori = kategori;
+                updatePage();
+            });
+            filterNav.appendChild(btn);
+        });
+    }
+
+    // --- 4. RENDER MENU GRID ---
+    function renderMenuGrid() {
+        const menuGrid = document.getElementById('menuGrid');
+        menuGrid.innerHTML = '';
+        
+        menu.forEach(item => {
+            // Tampilkan item hanya jika sesuai dengan filter
+            if (filterKategori === 'Semua' || item.kategori === filterKategori) {
+                let card = document.createElement('div');
+                card.className = 'menu-card';
+                // Gunakan gambar dari folder images/ jika ada, jika tidak gunakan placeholder
+                const imgSrc = item.gambar ? `images/${item.gambar}` : `https://via.placeholder.com/400x200?text=${encodeURIComponent(item.nama)}`;
+                card.innerHTML = `
+                    <img src="${imgSrc}" alt="${item.nama}" onerror="this.src='https://via.placeholder.com/400x200?text=${encodeURIComponent(item.nama)}'">
+                    <div class="card-body">
+                        <h3>${item.nama}</h3>
+                        <p>${item.deskripsi}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">IDR ${item.harga.toLocaleString('id-ID')}</span>
+                        <span class="tag">${item.tag.charAt(0).toUpperCase() + item.tag.slice(1)}</span>
+                    </div>
+                `;
+                menuGrid.appendChild(card);
+            }
+        });
+    }
+
+    // --- 5. UPDATE PAGE TITLE ---
+    function updatePageTitle() {
+        const pageTitle = document.getElementById('pageTitle');
+        pageTitle.textContent = filterKategori === 'Semua' ? 'Semua Menu' : filterKategori;
+    }
+
+    // --- 6. UPDATE PAGE (KOMBINASI RENDER) ---
+    function updatePage() {
+        renderFilterNav();
+        renderMenuGrid();
+        updatePageTitle();
+    }
+
+    // --- 7. INITIALIZE ON PAGE LOAD ---
+    window.addEventListener('DOMContentLoaded', updatePage);
+    </script>
+
+</body>
+</html>
